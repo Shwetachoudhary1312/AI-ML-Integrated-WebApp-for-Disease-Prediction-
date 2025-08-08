@@ -1,0 +1,39 @@
+/* =================================================================== */
+/* STYLESHEET FOR MEDIMIND AI - ADMIN LOGIN                            */
+/* File: static/signin.css                                             */
+/* Purpose: Styles for the modern Bootstrap 5 login page               */
+/* =================================================================== */
+
+/*
+ * Note: Body layout (flexbox, centering) is now handled by
+ * Bootstrap 5 utility classes directly in the login.html body tag.
+ */
+
+body {
+    /* The background image is now controlled here */
+    background-image: url('bg.jpg'); /* Assumes bg.jpg is in the static folder */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Styling for the modern "glassmorphism" card layout */
+.form-signin-container {
+    max-width: 420px;
+    padding: 2rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Customizations for Bootstrap 5 Floating Labels to ensure proper height */
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    line-height: 1.25;
+}
+
+.form-floating > label {
+    padding: 1rem .75rem;
+}

@@ -1,0 +1,247 @@
+/* =================================================================== */
+/* STYLESHEET FOR MEDIMIND AI                                          */
+/* File: static/medimind_theme.css                                     */
+/* Design: Intelligent, Clean, and Thematic                            */
+/* =================================================================== */
+
+/* --- Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* --- NEW: Color Palette for MediMind AI --- */
+:root {
+    --primary-bg-gradient: linear-gradient(135deg, #eef7ff 0%, #f7f3ff 100%);
+    --container-bg: #ffffff;
+    --primary-color: #4A00E0; /* A deep, intelligent purple */
+    --secondary-color: #8E2DE2; /* A vibrant violet */
+    --text-dark: #2c3e50;
+    --text-light: #8d99ae;
+    --border-color: #e9ecef;
+    --accent-color: #34D1BF; /* A modern, energetic teal */
+    --accent-color-hover: #29a896;
+    --shadow: 0 12px 35px rgba(44, 62, 80, 0.1);
+}
+
+/* =================================================================== */
+/* 1. GENERAL BODY & THEMATIC BACKGROUND                               */
+/* =================================================================== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* NEW: Subtle gradient background */
+    background-image: var(--primary-bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 2rem;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--container-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 2rem 3rem;
+    overflow: hidden;
+    position: relative;
+    /* NEW: Subtle heartbeat/EKG line background for a medical feel */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='20'%3E%3Cpath d='M0 10 H20 L25 5 L30 15 L35 8 L40 12 H100' stroke='%23eef7ff' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right -10px bottom -10px;
+    background-size: 50%;
+}
+
+.app-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2.8rem;
+    margin-bottom: 2rem;
+    /* NEW: Gradient text for a premium feel */
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+.app-title sup {
+    font-size: 1.5rem;
+    opacity: 0.7;
+}
+
+/* =================================================================== */
+/* 2. TABS & FORMS                                                     */
+/* =================================================================== */
+
+.tabs-container {
+    display: flex;
+    justify-content: center; /* Center the tabs */
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 2.5rem;
+}
+
+.tab-button {
+    padding: 1rem 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.tab-button:hover {
+    color: var(--primary-color);
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 10%;
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 3px;
+}
+
+/* Form inputs styling */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-input, .form-select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: #fcfdff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    font-size: 1rem;
+}
+
+.form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(74, 0, 224, 0.1);
+}
+
+.go-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 45px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--accent-color);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(52, 209, 191, 0.25);
+}
+
+.go-button:hover {
+    background-color: var(--accent-color-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(52, 209, 191, 0.35);
+}
+
+/* =================================================================== */
+/* 3. ELEGANT DOCTOR LIST DESIGN                                       */
+/* =================================================================== */
+
+.doctor-table-container {
+    overflow-x: auto;
+    margin-top: 2rem;
+}
+
+.doctor-table {
+    width: 100%;
+    border-collapse: collapse; /* Reverted for a cleaner table look */
+    min-width: 800px;
+}
+
+.doctor-table th {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.doctor-table tbody tr {
+    transition: background-color 0.3s ease;
+    border-bottom: 1px solid var(--border-color);
+}
+.doctor-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.doctor-table tbody tr:hover {
+    background-color: #f7f3ff; /* Corresponds to the end of the body gradient */
+}
+
+.doctor-table td {
+    padding: 1.5rem;
+    vertical-align: middle;
+}
+
+.doctor-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.doctor-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+.doctor-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+.doctor-speciality {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.doctor-info-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.doctor-info-badge.treats {
+    background-color: #fff0f0;
+    color: #d9534f;
+}
+.doctor-info-badge.address {
+    background-color: #eef7ff;
+    color: #4A00E0;
+}

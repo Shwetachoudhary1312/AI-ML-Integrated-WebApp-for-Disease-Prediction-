@@ -1,0 +1,207 @@
+{% include 'includes/default.html' %}
+
+<style>
+/* Custom styles to make the Bootstrap Modal match your beautiful design */
+.modal-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    border: none;
+}
+
+.modal-body-custom {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.modal-header {
+    border-bottom: none;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    padding: 0;
+}
+.modal-header .btn-close {
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+}
+
+.prediction-title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.prediction-result {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    color: #e74c3c;
+    font-weight: bold;
+    margin: 20px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+    border-radius: 15px;
+    border-left: 6px solid #e74c3c;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.prediction-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-prediction {
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.btn-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+}
+
+.btn-find-doctor {
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    color: white;
+    box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+}
+
+.btn-find-doctor:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(46, 204, 113, 0.4);
+}
+
+.medical-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #3498db;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 20px;
+    font-style: italic;
+    line-height: 1.4;
+}
+</style>
+
+<div class="modal fade" id="predictionModal" tabindex="-1" aria-labelledby="predictionModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" onclick="window.history.back()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body modal-body-custom">
+                <div class="medical-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+                <div class="prediction-title">Disease Prediction Result</div>
+                <div class="prediction-result" id="disease-output">
+                    {{ disease[0] }}
+                </div>
+                <div class="disclaimer">
+                    ⚠️ This is a preliminary prediction based on symptoms. Please consult with a healthcare professional for proper diagnosis and treatment.
+                </div>
+                <div class="prediction-actions">
+                    <button class="btn-prediction btn-back" onclick="window.history.back()">
+                        <i class="bi bi-arrow-left-circle"></i> Back to Symptoms
+                    </button>
+                    <button class="btn-prediction btn-find-doctor" id="findDoctorBtn">
+                        Find Doctor <i class="bi bi-person-check-fill"></i>
+                    </button>
+                </div>
+                <div style="font-size: 10px; color: #95a5a6; margin-top: 25px; padding-top: 15px; border-top: 1px solid #ecf0f1;">
+                    Developed by: <strong>Shweta Choudhary</strong>, 4th Year (AIML), BIT MESRA
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Show the modal as soon as the page loads
+    var predictionModal = new bootstrap.Modal(document.getElementById('predictionModal'));
+    predictionModal.show();
+    
+    // --- Smart "Find Doctor" Logic ---
+    const findDoctorBtn = document.getElementById('findDoctorBtn');
+    const diseaseOutput = document.getElementById('disease-output').innerText.trim();
+
+    // Mapping of diseases to doctor specialities and dropdown values
+    const diseaseSpecialityMap = {
+        'Fungal infection': 'dermatologist',
+        'Allergy': 'general-medicine', // Or an allergist if you add one
+        'GERD': 'gastroenterologist',
+        'Chronic cholestasis': 'gastroenterologist',
+        'Drug Reaction': 'dermatologist',
+        'Peptic ulcer diseae': 'gastroenterologist',
+        'AIDS': 'general-medicine',
+        'Diabetes ': 'general-medicine', // Note the space, might need cleaning
+        'Gastroenteritis': 'gastroenterologist',
+        'Bronchial Asthma': 'general-medicine',
+        'Hypertension ': 'cardiologist',
+        'Migraine': 'general-medicine',
+        'Cervical spondylosis': 'general-medicine',
+        'Paralysis (brain hemorrhage)': 'cardiologist', // Neurologist would be better
+        'Jaundice': 'gastroenterologist',
+        'Malaria': 'general-medicine',
+        'Chicken pox': 'dermatologist',
+        'Dengue': 'general-medicine',
+        'Typhoid': 'general-medicine',
+        'hepatitis A': 'gastroenterologist',
+        'Hepatitis B': 'gastroenterologist',
+        'Hepatitis C': 'gastroenterologist',
+        'Hepatitis D': 'gastroenterologist',
+        'Hepatitis E': 'gastroenterologist',
+        'Alcoholic hepatitis': 'gastroenterologist',
+        'Tuberculosis': 'general-medicine',
+        'Common Cold': 'general-medicine',
+        'Pneumonia': 'general-medicine',
+        'Dimorphic hemmorhoids(piles)': 'gastroenterologist',
+        'Heart attack': 'cardiologist',
+        'Varicose veins': 'cardiologist',
+        'Hypothyroidism': 'general-medicine',
+        'Hyperthyroidism': 'general-medicine',
+        'Hypoglycemia': 'general-medicine',
+        'Osteoarthristis': 'general-medicine',
+        'Arthritis': 'general-medicine',
+        '(vertigo) Paroymsal  Positional Vertigo': 'general-medicine',
+        'Acne': 'dermatologist',
+        'Urinary tract infection': 'general-medicine',
+        'Psoriasis': 'dermatologist',
+        'Impetigo': 'dermatologist'
+    };
+    
+    findDoctorBtn.addEventListener('click', function() {
+        // Find the speciality from our map
+        const speciality = diseaseSpecialityMap[diseaseOutput] || 'all'; // Default to 'all' if not found
+        
+        // Construct the URL with query parameters
+        const url = `/?tab=doctor&speciality=${speciality}`;
+        
+        // Redirect
+        window.location.href = url;
+    });
+});
+</script>

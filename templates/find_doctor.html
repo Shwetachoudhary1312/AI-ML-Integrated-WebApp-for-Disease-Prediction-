@@ -1,0 +1,166 @@
+{% extends "default.html" %}
+
+{% block head %}
+    {{ super() }} <style>
+        /*
+         * Styles for the Bootstrap 5 Modal, customized to match your original design.
+         */
+        .modal-content {
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: none;
+            overflow: hidden; /* Ensures header gradient corners are rounded */
+        }
+        
+        .modal-header.doctor-finder-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: none;
+            position: relative;
+        }
+
+        .modal-header .btn-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+            filter: brightness(0) invert(1); /* Makes the default black 'X' white */
+            opacity: 0.8;
+        }
+        .modal-header .btn-close:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            opacity: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            border-top: 1px solid #ecf0f1;
+            padding: 1rem 1.5rem;
+        }
+        
+        .doctor-table th {
+            background-color: #34495e;
+            color: white;
+        }
+        
+        .doctor-table tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        /*
+         * 3. CSS Classes to replace all inline styles
+         */
+        .doctor-name {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .doctor-address {
+            color: #7f8c8d;
+        }
+        .doctor-phone {
+            font-family: monospace;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .doctor-specialty-badge {
+            background-color: #3498db;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            display: inline-block;
+        }
+        .doctor-treats {
+            color: #e74c3c;
+            font-size: 12px;
+        }
+
+        .btn-back-home {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+{% endblock %}
+
+
+{% block body %}
+<div class="modal fade" id="doctorModal" tabindex="-1" aria-labelledby="doctorModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header doctor-finder-header">
+                <div class="w-100">
+                    <h2 class="modal-title h4" id="doctorModalLabel">👨‍⚕️ Recommended Doctors</h2>
+                    <p class="mb-0 small">Based on your symptoms, here are doctors you can consult</p>
+                </div>
+                <button type="button" class="btn-close" onclick="window.location.href='/'" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover doctor-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor Name</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Speciality</th>
+                                <th>Treats</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in doctor %}
+                            <tr>
+                                <td class="doctor-name">{{ row[0] }}</td>
+                                <td class="doctor-address">{{ row[1] }}</td>
+                                <td class="doctor-phone">{{ row[2] }}</td>
+                                <td><span class="doctor-specialty-badge">{{ row[3] }}</span></td>
+                                <td class="doctor-treats">{{ row[4] }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center p-4">
+                                    <p class="mb-0"><strong>No doctors found.</strong></p>
+                                    <small>We couldn't find a direct match for the required speciality.</small>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <div class="text-muted" style="font-size: 10px;">
+                     Developed by: <strong>Shweta Choudhary</strong>, 4th Year (AIML), BIT MESRA
+                </div>
+                <button onclick="window.location.href='/'" class="btn-back-home">
+                    <i class="bi bi-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script to automatically show the Bootstrap modal when the page loads
+    document.addEventListener('DOMContentLoaded', function () {
+        var doctorModal = new bootstrap.Modal(document.getElementById('doctorModal'));
+        doctorModal.show();
+    });
+</script>
+{% endblock %}

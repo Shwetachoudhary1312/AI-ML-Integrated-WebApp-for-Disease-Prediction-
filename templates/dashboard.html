@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.bootstrap5.css">
+
+    <style>
+        body {
+            background-color: #f0f2f5; /* A slightly softer gray */
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .table thead th {
+            vertical-align: middle;
+        }
+        .table tbody td {
+            vertical-align: middle;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .badge {
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-speedometer2"></i> Admin Dashboard</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a href="/logout" class="btn btn-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    
+    <div class="card">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Patient Symptom and Prediction Data</h4>
+            <small id="timestamp" class="text-muted"></small>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="patientTable" class="table table-striped table-hover table-bordered" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Gender</th>
+                            <th>Age</th>
+                            <th>Symptom 1</th>
+                            <th>Symptom 2</th>
+                            <th>Symptom 3</th>
+                            <th>Symptom 4</th>
+                            <th>Symptom 5</th>
+                            <th>Predicted Disease</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>
+                                {% if row.Gender.lower() == 'male' %}
+                                    <i class="bi bi-gender-male text-primary"></i> Male
+                                {% elif row.Gender.lower() == 'female' %}
+                                    <i class="bi bi-gender-female text-danger"></i> Female
+                                {% else %}
+                                    {{ row.Gender }}
+                                {% endif %}
+                            </td>
+                            <td><i class="bi bi-person"></i> {{ row.Age }}</td>
+                            <td>{{ row.Symptom1 }}</td>
+                            <td>{{ row.Symptom2 }}</td>
+                            <td>{{ row.Symptom3 }}</td>
+                            <td>{{ row.Symptom4 }}</td>
+                            <td>{{ row.Symptom5 }}</td>
+                            <td><span class="badge bg-primary">{{ row.Disease }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="text-center">No patient data found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.js"></script>
+
+<script>
+$(document).ready(function() {
+    // 8. Initialize DataTables for search, sort, and pagination
+    new DataTable('#patientTable');
+
+    // 9. Update the timestamp every second
+    function updateTime() {
+        const now = new Date();
+        const timestampEl = document.getElementById('timestamp');
+        if (timestampEl) {
+            // Using IST for the display
+            timestampEl.textContent = 'As of: ' + now.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        }
+    }
+    updateTime(); // Initial call
+    setInterval(updateTime, 1000); // Update every second
+});
+</script>
+
+</body>
+</html>
